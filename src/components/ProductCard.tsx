@@ -6,9 +6,11 @@ const ProductCard = ({ product, featured = false }: { product: Product; featured
   <article className="card-elevated overflow-hidden flex flex-col">
     {/* Cover image slot: set coverImage in src/data/shop.ts */}
     {product.coverImage ? (
-      <img src={product.coverImage} alt={`Cover of ${product.title}`} loading="lazy" className={`w-full object-cover ${featured ? "aspect-[4/3]" : "aspect-[16/9]"}`} />
+      <div data-cover-slot={product.id} className="aspect-[3/4] w-full overflow-hidden bg-muted border-b border-border">
+        <img src={product.coverImage} alt={`Cover of ${product.title}`} loading="lazy" className="h-full w-full object-contain" />
+      </div>
     ) : (
-      <div data-cover-slot={product.id} className={`bg-primary flex items-center justify-center p-6 text-center border-b-4 border-accent ${featured ? "aspect-[4/3]" : "aspect-[16/9]"}`}>
+      <div data-cover-slot={product.id} className="aspect-[3/4] bg-primary flex items-center justify-center p-6 text-center border-b-4 border-accent">
         <span className={`font-heading font-bold text-primary-foreground leading-snug ${featured ? "text-2xl" : "text-lg"}`}>{product.title}</span>
       </div>
     )}
