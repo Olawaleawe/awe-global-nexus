@@ -6,6 +6,8 @@ import { BookOpen, BarChart3, Brain, HeartPulse, GraduationCap, Globe, Award, Us
 import heroImage from "@/assets/hero-datascience.jpg";
 import profPhoto from "@/assets/prof-awe.jpg";
 import germanPresidentPhoto from "@/assets/prof-awe-german-president.jpeg.asset.json";
+import ProductCard from "@/components/ProductCard";
+import { featuredProducts } from "@/data/shop";
 
 const highlights = [
   { icon: FileText, value: "100+", label: "Peer-Reviewed Publications" },
@@ -65,6 +67,9 @@ const Index = () => (
               <Button asChild size="lg" variant="hero-outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
                 <Link to="/talks">Invite as Speaker</Link>
               </Button>
+              <Button asChild size="lg" variant="hero-outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+                <Link to="/shop">Visit the Shop</Link>
+              </Button>
             </div>
           </div>
           <div className="hidden lg:flex justify-center animate-fade-in" style={{ animationDelay: "0.2s" }}>
@@ -92,6 +97,24 @@ const Index = () => (
               <div className="text-xs text-muted-foreground mt-1 leading-tight">{h.label}</div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Books and Courses */}
+    <section className="section-padding bg-muted">
+      <div className="section-container">
+        <SectionHeading
+          title="Books and Courses"
+          subtitle="Practical guides on publishing, research and data science, plus 1:1 consultations."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProducts.map((p) => <ProductCard key={p.id} product={p} />)}
+        </div>
+        <div className="text-center mt-10">
+          <Button asChild size="lg">
+            <Link to="/shop">Browse the Shop</Link>
+          </Button>
         </div>
       </div>
     </section>
