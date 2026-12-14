@@ -15,6 +15,7 @@ const navLinks = [
   { href: "/news", label: "News" },
   { href: "/gallery", label: "Gallery" },
   { href: "/ebooks", label: "Ebooks" },
+  { href: "/shop", label: "Shop" },
   { href: "/downloads", label: "Downloads" },
   { href: "/collaborate", label: "Collaborate" },
   { href: "/contact", label: "Contact" },

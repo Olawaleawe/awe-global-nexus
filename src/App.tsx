@@ -18,6 +18,7 @@ import Gallery from "./pages/Gallery";
 import Ebooks from "./pages/Ebooks";
 import Collaborate from "./pages/Collaborate";
 import Downloads from "./pages/Downloads";
+import Shop from "./pages/Shop";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/ebooks" element={<Ebooks />} />
             <Route path="/collaborate" element={<Collaborate />} />
             <Route path="/downloads" element={<Downloads />} />
+            <Route path="/shop" element={<Shop />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
